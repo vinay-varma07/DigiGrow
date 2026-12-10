@@ -5,7 +5,7 @@ import csv
 import io
 import os
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public", static_url_path="")
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD",)
 
