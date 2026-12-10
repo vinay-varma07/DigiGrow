@@ -14,12 +14,16 @@ app.config["SECRET_KEY"] = os.environ.get(
     "digigrow-dev-secret"
 )
 
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
-    "DATABASE_URL",
-    "sqlite:///digigrow.db"
-)
+DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///digigrow.db")
 
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://", "postgresql+psycopg://", 1
+    )
+
+app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
 
 db = SQLAlchemy(app)
 
